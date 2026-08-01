@@ -8,6 +8,8 @@ using System.IdentityModel.Tokens.Jwt;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddServiceDefaults();
+
 var authority = builder.Configuration.GetValue<string>("Auth:Authority");
 
 JwtSecurityTokenHandler.DefaultMapInboundClaims = false;
@@ -53,6 +55,8 @@ builder.AddMailKitClient("smtp");
 builder.Services.AddScoped<IEmailSender, EmailService>();
 
 var app = builder.Build();
+
+app.MapDefaultEndpoints();
 
 app.UseExceptionHandler("/Error");
 

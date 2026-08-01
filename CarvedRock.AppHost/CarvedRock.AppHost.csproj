@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="../CarvedRock.WebApp/CarvedRock.WebApp.csproj" />
     <ProjectReference Include="..\CarvedRock.Api\CarvedRock.Api.csproj" />
   </ItemGroup>
 

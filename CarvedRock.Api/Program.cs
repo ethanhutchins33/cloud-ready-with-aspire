@@ -4,7 +4,6 @@ using CarvedRock.Data;
 using CarvedRock.Domain;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using System.Diagnostics;
@@ -41,8 +40,8 @@ var oauthScopes = new Dictionary<string, string>
     { "email", "User email address" }
 };
 
-builder.Services.AddOpenApiWithAuth(builder.Configuration.GetValue<string>("Auth:Authority")!, 
-    oauthScopes); 
+builder.Services.AddOpenApiWithAuth(builder.Configuration.GetValue<string>("Auth:Authority")!,
+    oauthScopes);
 
 builder.Services.AddScoped<IProductLogic, ProductLogic>();
 
